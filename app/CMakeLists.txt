@@ -7,6 +7,11 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/prj.conf)
     set(EXTRA_CONF_FILE ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/prj.conf)
 endif()
 
+# Optional module-specific Kconfig menu
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/Kconfig)
+    set(KCONFIG_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/Kconfig)
+endif()
+
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(${MODULE})
 
