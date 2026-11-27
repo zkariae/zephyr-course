@@ -1,5 +1,11 @@
 # Build
-build
+build*/
+
+# Twister output
+twister-out*/
+
+# UART logs
+result/
 
 # West files
 .west
