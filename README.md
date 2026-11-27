@@ -10,6 +10,7 @@ Solutions to the Zephyr Fundamentals course assignments, one folder per module.
 |---|---|---|---|
 | [module1](app/module1/README.md) | Environment setup, Hello World | board | `l1-task1` |
 | [module2](app/module2/README.md) | West, LED blinky | board | `l2-task1` |
+| [module3](app/module3/README.md) | Kconfig menu structure | board | `l3-task1` |
 
 ## Build and flash (board modules)
 
