@@ -1,15 +1,29 @@
-# Zephyr Training Environment
+# Zephyr Fundamentals Course — Assignments
 
-Welcome to the Zephyr RTOS training! This repository includes a ready-to-use
-development environment based on Zephyr 4.3.0, which you can set up in one of
-three ways:
+Solutions to the Zephyr Fundamentals course assignments, one folder per module.
 
----
+- Board: `stm32f7508_dk` (Cortex-M7), Zephyr 4.4.99, Zephyr SDK 1.0.1
 
-## Manual Zephyr Setup
+## Modules
 
-Follow the following guide:
-- [Getting Started Guide](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#).
+| Module | Topic | Target | Tag |
+|---|---|---|---|
+| [module1](app/module1/README.md) | Environment setup, Hello World | board | `l1-task1` |
+| [module2](app/module2/README.md) | West, LED blinky | board | `l2-task1` |
 
-Make sure to select appropriate OS and to perform all steps till
-[Build the Blinky Sample](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#build-the-blinky-sample).
+## Build and flash (board modules)
+
+```
+. /opt/python/venv/bin/activate
+west build -p -b stm32f7508_dk -d build app -- -DMODULE=module1
+west flash --build-dir build --runner openocd
+```
+
+Common files: `app/CMakeLists.txt` and `app/prj.conf`. The build compiles every `app/<MODULE>/src/*.c` and merges `app/<MODULE>/prj.conf` when it exists.
+Use `-p` when switching modules (`MODULE` is cached).
+
+## Run the tests (module 8)
+
+```
+west twister -T app/module8/tests -p native_sim -O app/module8/twister-out
+```
