@@ -2,7 +2,7 @@
  * Basic Calculator Unit Tests
  *
  * Run with:
- *   west twister -T tests/calculator -p native_sim
+ *   west twister -T app/module8/tests/calculator -p native_sim
  */
 
 #include <zephyr/ztest.h>

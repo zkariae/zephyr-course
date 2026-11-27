@@ -15,7 +15,7 @@ and the three assertion families (`zassert_*`, `zexpect_*`, `zassume_*`).
 ## Module Under Test
 
 ```text
-app/modules/ring_buf/
+app/module8/ring_buf/
 ├── include/ring_buf.h     # public API
 └── src/ring_buf.c         # implementation (static circular buffer)
 ```
@@ -56,30 +56,30 @@ actual test body.
 > - **Linux / WSL** — use `native_sim`.
 > - **Windows (without WSL)** — `native_sim` is not supported on Windows, use `qemu_x86` instead.
 
-Run from the workspace root, or `cd tests/ring_buf` and use `-T .`:
+Run from the workspace root, or `cd app/module8/tests/ring_buf` and use `-T .`:
 
 **Linux / WSL**
 ```bash
 # Build and run
-west twister -T tests/ring_buf -p native_sim
+west twister -T app/module8/tests/ring_buf -p native_sim
 
 # Verbose per-test output
-west twister -T tests/ring_buf -p native_sim -v
+west twister -T app/module8/tests/ring_buf -p native_sim -v
 
 # Build only (fastest way to find compile errors)
-west twister -T tests/ring_buf -p native_sim -b
+west twister -T app/module8/tests/ring_buf -p native_sim -b
 ```
 
 **Windows**
 ```bash
 # Build and run
-west twister -T tests/ring_buf -p qemu_x86
+west twister -T app/module8/tests/ring_buf -p qemu_x86
 
 # Verbose per-test output
-west twister -T tests/ring_buf -p qemu_x86 -v
+west twister -T app/module8/tests/ring_buf -p qemu_x86 -v
 
 # Build only (fastest way to find compile errors)
-west twister -T tests/ring_buf -p qemu_x86 -b
+west twister -T app/module8/tests/ring_buf -p qemu_x86 -b
 ```
 
 ---
@@ -104,12 +104,12 @@ For each test:
 
 **Linux / WSL**
 ```bash
-west twister -T tests/ring_buf -p native_sim
+west twister -T app/module8/tests/ring_buf -p native_sim
 ```
 
 **Windows**
 ```bash
-west twister -T tests/ring_buf -p qemu_x86
+west twister -T app/module8/tests/ring_buf -p qemu_x86
 ```
 
 ### Tag `l8-task1`
@@ -122,16 +122,16 @@ After every test passes, tag the commit `l8-task1`.
 
 **Linux / WSL**
 ```bash
-west twister -T tests/ring_buf -p native_sim \
+west twister -T app/module8/tests/ring_buf -p native_sim \
     --coverage --coverage-tool gcovr \
-    --coverage-basedir app/modules/ring_buf
+    --coverage-basedir app/module8/ring_buf
 ```
 
 **Windows**
 ```bash
-west twister -T tests/ring_buf -p qemu_x86 \
+west twister -T app/module8/tests/ring_buf -p qemu_x86 \
     --coverage --coverage-tool gcovr \
-    --coverage-basedir app/modules/ring_buf \
+    --coverage-basedir app/module8/ring_buf \
     --gcov-tool <ZEPHYR_SDK_PATH>/x86_64-zephyr-elf/bin/x86_64-zephyr-elf-gcov
 ```
 

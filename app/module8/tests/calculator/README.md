@@ -23,7 +23,7 @@ errno on failure.
 ## Code structure
 
 ```
-tests/calculator/
+app/module8/tests/calculator/
 ├── CMakeLists.txt    # Links calculator.c directly into the test binary
 ├── Kconfig           # Sources Kconfig.zephyr for the test build
 ├── prj.conf          # CONFIG_ZTEST=y, CONFIG_ZTEST_SHUFFLE=y, CONFIG_LOG=y
@@ -67,34 +67,34 @@ tests/calculator/
 
 ```bash
 # All scenarios (shuffled + ordered) on native_sim
-west twister -T tests/calculator -p native_sim
+west twister -T app/module8/tests/calculator -p native_sim
 
 # Verbose per-test output
-west twister -T tests/calculator -p native_sim -v
+west twister -T app/module8/tests/calculator -p native_sim -v
 
 # Deterministic order — useful for live demos or failure bisection
-west twister -T tests/calculator \
+west twister -T app/module8/tests/calculator \
     -s example.unit.calculator.ordered
 
 # Build only (fastest compile check, no execution)
-west twister -T tests/calculator -p native_sim -b
+west twister -T app/module8/tests/calculator -p native_sim -b
 
 # Hardware (requires connected nRF54L15DK)
-west twister -T tests/calculator \
+west twister -T app/module8/tests/calculator \
     -p nrf54l15dk/nrf54l15/cpuapp \
     --device-testing --device-serial /dev/ttyACM0
 
 # Coverage report
-west twister -T tests/calculator -p native_sim \
+west twister -T app/module8/tests/calculator -p native_sim \
     --coverage --coverage-tool gcovr \
-    --coverage-basedir app/modules/calculator
+    --coverage-basedir app/module8/calculator
 ```
 
 ## Expected output
 
 ### Twister summary
 
-Output of `west twister -T tests/calculator -p native_sim`:
+Output of `west twister -T app/module8/tests/calculator -p native_sim`:
 ```
 INFO    - 2 of 2 executed test configurations passed (100.00%), 0 built (not run), 0 failed, 0 errored, with no warnings in 15.13 seconds.
 INFO    - 46 of 46 executed test cases passed (100.00%) on 1 out of total 1115 platforms (0.09%).

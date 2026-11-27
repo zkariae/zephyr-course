@@ -6,7 +6,7 @@
  * so the binary builds and runs cleanly before each test is implemented.
  *
  * Run:
- *   west twister -T tests/ring_buf -p native_sim
+ *   west twister -T app/module8/tests/ring_buf -p native_sim
  */
 
 #include <zephyr/ztest.h>
