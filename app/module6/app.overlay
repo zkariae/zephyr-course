@@ -1,0 +1,6 @@
+/ {
+	led_sensor: led_sensor {
+		compatible = "zkariae,led-sensor";
+		led-gpios = <&gpioi 1 GPIO_ACTIVE_HIGH>;
+	};
+};
