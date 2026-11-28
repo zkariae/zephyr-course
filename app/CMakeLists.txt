@@ -17,8 +17,9 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/app.overlay)
     set(DTC_OVERLAY_FILE ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/app.overlay)
 endif()
 
-# Module-local drivers: app/<MODULE>/<driver>/zephyr/module.yml
-file(GLOB MODULE_DRIVER_YMLS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/*/zephyr/module.yml)
+# Drivers shipped as Zephyr modules: app/<any module>/<driver>/zephyr/module.yml
+# (each driver is only enabled when the devicetree declares its node)
+file(GLOB MODULE_DRIVER_YMLS ${CMAKE_CURRENT_SOURCE_DIR}/*/*/zephyr/module.yml)
 foreach(yml ${MODULE_DRIVER_YMLS})
     get_filename_component(zephyr_dir ${yml} DIRECTORY)
     get_filename_component(driver_dir ${zephyr_dir} DIRECTORY)
