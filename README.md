@@ -14,6 +14,7 @@ Solutions to the Zephyr Fundamentals course assignments, one folder per module.
 | [module4](app/module4/README.md) | Devicetree heartbeat LED | board | `l4-task1` |
 | [module5](app/module5/README.md) | Custom boards: copy/rename, from scratch | board | `l5-task1`, `l5-task2` |
 | [module6](app/module6/README.md) | Sensor driver, extension API | board | `l6-task1`, `l6-task2` |
+| [module7](app/module7/README.md) | Sensor shell commands, argument validation | board | `l7-task1`, `l7-task2` |
 
 ## Build and flash (board modules)
 
