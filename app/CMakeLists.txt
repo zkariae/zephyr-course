@@ -12,6 +12,11 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/Kconfig)
     set(KCONFIG_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/Kconfig)
 endif()
 
+# Optional module-specific devicetree overlay
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/app.overlay)
+    set(DTC_OVERLAY_FILE ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/app.overlay)
+endif()
+
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(${MODULE})
 
