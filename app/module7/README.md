@@ -34,3 +34,34 @@ fetch OK
 uart:~$ sensor read
 fetch count: 1
 ```
+
+## Task 2 — `sensor set <ms>` with argument checks (tag `l7-task2`)
+
+### Assignment
+Expose the extension API of module6 task 2 as `sensor set <value>`; print an error
+with `shell_error` if the value is missing or out of range; use `SHELL_CMD_ARG`.
+
+### Implementation
+- `SHELL_CMD_ARG(set, NULL, ..., cmd_set, 2, 0)`: command + exactly one value;
+  the shell rejects a missing value ("wrong parameter count").
+- `cmd_set`: `shell_strtoul()` -> `shell_error` if not a number or outside 1–5000,
+  else `led_sensor_set_on_time()`.
+
+### Console
+```
+uart:~$ sensor set
+set: wrong parameter count
+set - Set the LED on time: set <1-5000> (ms)
+uart:~$ sensor set abc
+invalid number: abc
+uart:~$ sensor set 0
+out of range (1-5000): 0
+uart:~$ sensor set 6000
+out of range (1-5000): 6000
+uart:~$ sensor set 2000
+on-time set to 2000 ms
+uart:~$ sensor fetch
+fetch OK
+uart:~$ sensor read
+fetch count: 1
+```
