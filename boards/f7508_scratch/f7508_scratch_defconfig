@@ -6,3 +6,6 @@ CONFIG_CONSOLE=y
 CONFIG_UART_CONSOLE=y
 
 CONFIG_GPIO=y
+
+# board_late_init_hook() prints "Board Initialized" before main()
+CONFIG_BOARD_LATE_INIT_HOOK=y
