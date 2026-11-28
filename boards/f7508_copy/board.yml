@@ -1,0 +1,5 @@
+board:
+  name: f7508_copy
+  full_name: STM32F7508-DK copy (custom board)
+  socs:
+    - name: stm32f750xx

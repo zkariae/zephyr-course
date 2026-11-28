@@ -1,0 +1,23 @@
+# Copyright (c) 2022, Rtone.
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: f7508_copy
+name: STM32F7508-DK copy (custom board)
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 256
+flash: 64
+supported:
+  - arduino_i2c
+  - netif:eth
+  - i2c
+  - spi
+  - gpio
+  - pwm
+  - counter
+  - usb_device
+  - display
+  - memc

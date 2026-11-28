@@ -1,0 +1,16 @@
+# f7508_copy board configuration (copied from stm32f7508_dk)
+
+# Copyright (c) 2022, Rtone.
+# SPDX-License-Identifier: Apache-2.0
+
+if BOARD_F7508_COPY
+
+configdefault NET_L2_ETHERNET
+	default y
+
+# MEMC needs to be enabled in order to store
+# LTDC framebuffer to external SDRAM connected to FMC
+config MEMC
+	default y if STM32_LTDC
+
+endif # BOARD_F7508_COPY
