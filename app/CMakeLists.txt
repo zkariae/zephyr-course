@@ -17,6 +17,9 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/app.overlay)
     set(DTC_OVERLAY_FILE ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/app.overlay)
 endif()
 
+# Custom boards in <repo>/boards/
+list(APPEND BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(${MODULE})
 
