@@ -1,0 +1,5 @@
+board:
+  name: f7508_scratch
+  full_name: STM32F750 minimal board (written from scratch)
+  socs:
+    - name: stm32f750xx

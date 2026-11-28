@@ -1,0 +1,58 @@
+/dts-v1/;
+#include <st/f7/stm32f750X8.dtsi>
+#include <st/f7/stm32f750n8hx-pinctrl.dtsi>
+
+/ {
+	model = "STM32F750 minimal board (from scratch)";
+	compatible = "f7508_scratch";
+
+	chosen {
+		zephyr,console = &usart1;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		green_led: led_0 {
+			gpios = <&gpioi 1 GPIO_ACTIVE_HIGH>;
+			label = "User LD1";
+		};
+	};
+
+	aliases {
+		led0 = &green_led;
+	};
+};
+
+/* 25 MHz crystal -> PLL -> 216 MHz system clock */
+&clk_hse {
+	clock-frequency = <DT_FREQ_M(25)>;
+	status = "okay";
+};
+
+&pll {
+	div-m = <25>;
+	mul-n = <432>;
+	div-p = <2>;
+	div-q = <9>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(216)>;
+	ahb-prescaler = <1>;
+	apb1-prescaler = <4>;
+	apb2-prescaler = <2>;
+};
+
+/* ST-Link virtual COM port */
+&usart1 {
+	pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pb7>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
