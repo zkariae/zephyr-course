@@ -4,8 +4,12 @@
 #include <zephyr/device.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/sensor.h>
+#include <zephyr/kernel.h>
 
 #include "led_sensor.h"
+
+#define LED_SENSOR_ON_TIME_DEFAULT_MS 500
+#define LED_SENSOR_ON_TIME_MAX_MS     5000
 
 /* Static configuration, from the devicetree (flash). */
 struct led_sensor_config {
@@ -16,9 +20,10 @@ struct led_sensor_config {
 struct led_sensor_data {
 	bool led_on;
 	uint32_t fetch_count;
+	uint32_t on_time_ms; /* set by led_sensor_set_on_time() */
 };
 
-/* sample_fetch turns the LED on. */
+/* sample_fetch turns the LED on for on_time_ms. */
 static int led_sensor_sample_fetch(const struct device *dev, enum sensor_channel chan)
 {
 	const struct led_sensor_config *cfg = dev->config;
@@ -36,6 +41,7 @@ static int led_sensor_sample_fetch(const struct device *dev, enum sensor_channel
 
 	data->led_on = true;
 	data->fetch_count++;
+	k_msleep(data->on_time_ms);
 	return 0;
 }
 
@@ -62,6 +68,18 @@ static int led_sensor_channel_get(const struct device *dev, enum sensor_channel 
 	return 0;
 }
 
+int led_sensor_set_on_time(const struct device *dev, uint32_t on_time_ms)
+{
+	struct led_sensor_data *data = dev->data;
+
+	if (on_time_ms == 0 || on_time_ms > LED_SENSOR_ON_TIME_MAX_MS) {
+		return -EINVAL;
+	}
+
+	data->on_time_ms = on_time_ms;
+	return 0;
+}
+
 static DEVICE_API(sensor, led_sensor_api) = {
 	.sample_fetch = led_sensor_sample_fetch,
 	.channel_get = led_sensor_channel_get,
@@ -79,7 +97,9 @@ static int led_sensor_init(const struct device *dev)
 }
 
 #define LED_SENSOR_DEFINE(inst)                                                                    \
-	static struct led_sensor_data led_sensor_data_##inst;                                      \
+	static struct led_sensor_data led_sensor_data_##inst = {                                   \
+		.on_time_ms = LED_SENSOR_ON_TIME_DEFAULT_MS,                                       \
+	};                                                                                         \
                                                                                                    \
 	static const struct led_sensor_config led_sensor_config_##inst = {                         \
 		.led = GPIO_DT_SPEC_INST_GET(inst, led_gpios),                                     \
