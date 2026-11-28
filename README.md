@@ -1,8 +1,10 @@
 # Zephyr Fundamentals Course — Assignments
 
 Solutions to the Zephyr Fundamentals course assignments, one folder per module.
+Each module README gives the assignment, the build commands, a console excerpt, the answers and the git tag.
 
 - Board: `stm32f7508_dk` (Cortex-M7), Zephyr 4.4.99, Zephyr SDK 1.0.1
+- Starter code: commit `42c8ea6` of the course repository
 
 ## Modules
 
@@ -25,11 +27,20 @@ west build -p -b stm32f7508_dk -d build app -- -DMODULE=module1
 west flash --build-dir build --runner openocd
 ```
 
-Common files: `app/CMakeLists.txt` and `app/prj.conf`. The build compiles every `app/<MODULE>/src/*.c` and merges `app/<MODULE>/prj.conf` when it exists.
+Common files: `app/CMakeLists.txt` and `app/prj.conf`. The build compiles every `app/<MODULE>/src/*.c` and uses, when present:
+`app/<MODULE>/prj.conf` (merged), `app/<MODULE>/Kconfig` (module 3) and `app/<MODULE>/app.overlay` (modules 4, 6, 7).
+Drivers shipped as Zephyr modules (`app/*/*/zephyr/module.yml`, e.g. `app/module6/led_sensor`) and custom boards in `boards/` (module 5) are always available.
 Use `-p` when switching modules (`MODULE` is cached).
 
 ## Run the tests (module 8)
 
 ```
 west twister -T app/module8/tests -p native_sim -O app/module8/twister-out
+```
+
+Coverage of `ring_buf` (report committed in `app/module8/twister-out/coverage/`):
+
+```
+west twister -T app/module8/tests/ring_buf -p native_sim -O app/module8/twister-out \
+    --coverage --coverage-tool gcovr --gcov-tool gcov --coverage-basedir app/module8/ring_buf
 ```
