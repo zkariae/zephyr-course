@@ -17,6 +17,14 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/app.overlay)
     set(DTC_OVERLAY_FILE ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/app.overlay)
 endif()
 
+# Module-local drivers: app/<MODULE>/<driver>/zephyr/module.yml
+file(GLOB MODULE_DRIVER_YMLS ${CMAKE_CURRENT_SOURCE_DIR}/${MODULE}/*/zephyr/module.yml)
+foreach(yml ${MODULE_DRIVER_YMLS})
+    get_filename_component(zephyr_dir ${yml} DIRECTORY)
+    get_filename_component(driver_dir ${zephyr_dir} DIRECTORY)
+    list(APPEND ZEPHYR_EXTRA_MODULES ${driver_dir})
+endforeach()
+
 # Custom boards in <repo>/boards/
 list(APPEND BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
 
