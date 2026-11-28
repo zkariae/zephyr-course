@@ -15,6 +15,7 @@ Solutions to the Zephyr Fundamentals course assignments, one folder per module.
 | [module5](app/module5/README.md) | Custom boards: copy/rename, from scratch | board | `l5-task1`, `l5-task2` |
 | [module6](app/module6/README.md) | Sensor driver, extension API | board | `l6-task1`, `l6-task2` |
 | [module7](app/module7/README.md) | Sensor shell commands, argument validation | board | `l7-task1`, `l7-task2` |
+| [module8](app/module8/README.md) | Unit tests (ztest), coverage | `native_sim` | `l8-task1`, `l8-task2` |
 
 ## Build and flash (board modules)
 
