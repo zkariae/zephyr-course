@@ -12,6 +12,7 @@ Solutions to the Zephyr Fundamentals course assignments, one folder per module.
 | [module2](app/module2/README.md) | West, LED blinky | board | `l2-task1` |
 | [module3](app/module3/README.md) | Kconfig menu structure | board | `l3-task1` |
 | [module4](app/module4/README.md) | Devicetree heartbeat LED | board | `l4-task1` |
+| [module5](app/module5/README.md) | Custom boards: copy/rename, from scratch | board | `l5-task1`, `l5-task2` |
 
 ## Build and flash (board modules)
 
