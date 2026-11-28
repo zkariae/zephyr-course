@@ -1,0 +1,11 @@
+description: Demo sensor driver backed by an on-board LED
+
+compatible: "zkariae,led-sensor"
+
+include: base.yaml
+
+properties:
+  led-gpios:
+    type: phandle-array
+    required: true
+    description: GPIO of the LED driven by the sensor.
